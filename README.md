@@ -6,32 +6,36 @@ An arcade racing game with drifts, nitro, barrel rolls and 360 spins, for Window
 
 | System | File |
 |---|---|
-| Windows 10 or 11, 64-bit | [TarmacApex-windows-v0.11.0.zip](https://github.com/kramit1116/tarmac-apex/releases/download/v0.11.0/TarmacApex-windows-v0.11.0.zip) |
-| Linux, 64-bit | [TarmacApex-linux-v0.11.0.tar.gz](https://github.com/kramit1116/tarmac-apex/releases/download/v0.11.0/TarmacApex-linux-v0.11.0.tar.gz) |
-| Android, 64-bit ARM | [TarmacApex-android-v0.11.0.apk](https://github.com/kramit1116/tarmac-apex/releases/download/v0.11.0/TarmacApex-android-v0.11.0.apk) |
+| Windows 10 or 11, 64-bit | [TarmacApex-windows-v0.13.0.zip](https://github.com/kramit1116/tarmac-apex/releases/download/v0.13.0/TarmacApex-windows-v0.13.0.zip) |
+| Linux, 64-bit | [TarmacApex-linux-v0.13.0.tar.gz](https://github.com/kramit1116/tarmac-apex/releases/download/v0.13.0/TarmacApex-linux-v0.13.0.tar.gz) |
+| Android, 64-bit and 32-bit ARM | [TarmacApex-android-v0.13.0.apk](https://github.com/kramit1116/tarmac-apex/releases/download/v0.13.0/TarmacApex-android-v0.13.0.apk) |
 
 - **Windows:** unpack the zip, then start `TarmacApex.exe`. Windows may warn about an unknown publisher, because the file is not signed: click "More info", then "Run anyway".
 - **Linux:** unpack the archive, then run `./TarmacApex.x86_64`.
-- **Android:** open the APK and allow your browser or file manager to install apps when asked. It installs over an older version and keeps your progress.
+- **Android:** open the APK and allow your browser or file manager to install apps when asked. It installs over an older version.
 
-The first start prepares the graphics and takes longer than the next ones. Later versions are downloaded inside the game: the main page shows when one is out, and Settings > Updates looks for one at any time.
+The first start prepares the graphics and takes longer than the next ones. The main page shows when a new version is out. Version 0.13.0 has to be downloaded in full from here, the older game cannot fetch it by itself.
 
-Computers need a graphics card that supports Vulkan. Too slow? Choose a lower level in Settings > Graphics, and start the game again after changing to Low.
+Too slow? Choose a lower level in Settings > Picture, and start the game again after changing to Low. If the game hangs or closes itself, open it again: it notices, and then draws in another way.
 
-![Nitro on Sunset Coast](pictures/1.jpg)
+![A race on Ember Island](pictures/1.jpg)
 
 | | |
 |---|---|
-| ![Police chase on Red Mesa Highway](pictures/7.jpg) | ![Red Mesa Highway](pictures/8.jpg) |
-| ![Neon River at night](pictures/2.jpg) | ![Snowline Pass](pictures/3.jpg) |
+| ![Shockwave nitro on Neon River](pictures/2.jpg) | ![An avalanche on Snowline Pass](pictures/3.jpg) |
+| ![Police helicopter on Red Mesa Highway](pictures/7.jpg) | ![Jump on Ember Island](pictures/6.jpg) |
 | ![Career](pictures/4.jpg) | ![Garage](pictures/5.jpg) |
 
 ## In the game
 
-- Four tracks: Sunset Coast, Neon River (Shanghai on a rainy night) and Snowline Pass (Himalaya) with three side routes each, and Red Mesa Highway, a 10.5 km canyon with twelve
+- Five tracks of 5 to 10.5 km: Sunset Coast, Neon River (Shanghai at night), Snowline Pass (Himalaya), Red Mesa Highway (a desert canyon) and Ember Island (a jungle volcano)
+- Two or three roads side by side in many places, and roads in the sky that you reach with a jump
+- An avalanche, collapsing bridges, a falling tower of rock and an eruption, just as you arrive
+- Fourteen real cars from BMW, Lamborghini, Ferrari, Koenigsegg, Bugatti and Ultima, with upgrades, visible damage and their own engine sounds. Paint, designs, numbers and rims are yours to choose
+- Four kinds of races: classic, ghost, slipstream and ghost slipstream
 - Police chases, if you want them: cars that push and block, and a helicopter whose rockets you have to dodge
-- Online races for up to ten players, and a career with 30 events: races, time trials and knockdowns
-- Twelve cars with upgrades, visible damage and their own engine sounds
+- A career with 42 events: races, time trials, knockdowns, getaways and police hunts
+- Online races for up to ten players
 - Seven opponents, three difficulty levels, 1 to 5 laps
 - Your own music from any folder, next to the songs of the game
 - Keyboard, gamepad and touch controls, with adjustable steering
@@ -46,10 +50,10 @@ The host chooses the track and whether the police takes part. The server passes 
 
 | Action | Keyboard | Gamepad |
 |---|---|---|
-| Accelerate | W or Up | Right trigger |
+| Accelerate | by itself (Settings > Driving), or W or Up | the same, or right trigger |
 | Steer | A D or Left Right | Left stick |
 | Brake | S or Down | Left trigger |
-| Drift (fills nitro) | hold S and steer, keep W | left trigger + stick |
+| Drift (fills nitro) | hold S and steer | left trigger + stick |
 | 360 spin | tap S twice | tap left trigger twice |
 | Nitro | Space | A |
 | Roll in the air | Shift and steer | X + stick |
@@ -60,6 +64,6 @@ On a phone the car accelerates by itself; steer, drift and nitro are on the scre
 
 ## State of this version
 
-This is an early version. It has been played on Linux and Android, also online. The Windows file and the gamepad controls are the least tested parts, so please report problems under Issues.
+This is an early version. It has been played on Linux and Android, also online. The Windows file, gamepads and phones with little memory are the least tested parts, so please report problems under Issues.
 
 Made with Godot 4.8. Music, sounds and textures by others are listed in [CREDITS.md](CREDITS.md), and the licences of the engine in [LICENCES.txt](LICENCES.txt). The source code is not part of this repository.
