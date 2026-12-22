@@ -61,4 +61,8 @@ Changed for this game: fewer triangles, new materials, separate wheels and bumpe
 Names, logos and shapes of Bugatti, Ferrari, Koenigsegg, Lamborghini, BMW and Ultima belong to their owners and are used
 with their permission. The makers have no part in this game.
 
+The Koenigsegg Jesko was modelled for this game (tools/jesko.py) from the measurements that Koenigsegg publishes
+(https://www.koenigsegg.com/technical-specifications-jesko-attack). Its lines were checked against photographs on Wikimedia Commons,
+among others by Ron Frazier (CC BY 2.0), Calreyn88, MrWalkr and Alexandre Prevot (CC BY-SA 4.0). No photograph is part of the game.
+
 The logo, the Ultima RS, plants, boats, landmarks, sponsor names and all other sounds were made for this game.
