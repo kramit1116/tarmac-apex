@@ -1,0 +1,63 @@
+name: Launch
+# Opens the hidden draft v1.0.0 at 1 January 2027, 00:00 in India (31 December, 18:30 UTC).
+# GitHub may start planned runs late or drop one, so there are several long before, and each waits for the exact second.
+on:
+  schedule:
+    - cron: "43 13 31 12 *"
+    - cron: "13 15 31 12 *"
+    - cron: "37 16 31 12 *"
+    - cron: "48 17 31 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A second run waits until the first is done, finds the version open and has nothing to do
+concurrency:
+  group: launch
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v1.0.0
+      AT: "2026-12-31 18:30:00 UTC"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get everything ready
+        id: ready
+        run: |
+          draft=$(gh release view "$TAG" --json isDraft --jq .isDraft)
+          echo "draft=$draft" >> "$GITHUB_OUTPUT"
+          [ "$draft" = true ] || { echo "$TAG is open already"; exit 0; }
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.state) \(.size) \(.name)"'
+          gh release download "$TAG" -p page.tar.gz -D "$RUNNER_TEMP" --clobber || true
+          left=$(( $(date -d "$AT" +%s) - $(date +%s) ))
+          [ "$left" -lt 20000 ] || { echo "Too early: $left seconds left"; exit 1; }
+      - name: Wait for midnight, put the new front page up, open the version
+        if: steps.ready.outputs.draft == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          left=$(( $(date -d "$AT" +%s) - $(date +%s) - 15 ))
+          echo "Waiting $left seconds"
+          [ "$left" -le 0 ] || sleep "$left"
+          if [ -f "$RUNNER_TEMP/page.tar.gz" ]; then
+            git pull -q --ff-only || true
+            tar -xzf "$RUNNER_TEMP/page.tar.gz"
+            git add README.md pictures CREDITS.md LICENCES.txt
+            git diff --cached --quiet || { git commit -q -m "Tarmac Apex ${TAG#v}" && git push -q; } || echo "The front page could not be changed"
+            gh release delete-asset "$TAG" page.tar.gz --yes || true
+          fi
+          left=$(( $(date -d "$AT" +%s) - $(date +%s) ))
+          [ "$left" -le 0 ] || sleep "$left"
+          for try in 1 2 3 4 5 6; do
+            gh release edit "$TAG" --draft=false --latest && break
+            sleep 5
+          done
+          date -u
+          [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = false ]
